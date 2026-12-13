@@ -210,7 +210,62 @@ input[type=text]:focus,textarea:focus,select:focus{border-color:var(--pink)}
   .hero{padding:18px}
   .stats{grid-template-columns:repeat(2,1fr)}
   .word{font-size:25px}
+  #pronBtn{font-size:0;padding:7px 10px}
+  #pronBtn .ic{font-size:15px}
 }
+/* ===== 发音增强：仅新增，不改动原有样式 ===== */
+.sayBtn{display:inline-flex;align-items:center;justify-content:center;gap:3px;margin-left:7px;padding:2px 9px;border-radius:20px;border:1px solid #FFD0DF;background:#FFF0F6;color:#c24f80;font-size:11px;font-weight:700;vertical-align:middle;cursor:pointer;transition:.15s;white-space:nowrap}
+.sayBtn:hover{background:#FFBFD4;color:#7d3a55}
+.sayBtn.slow{background:#EAF3FF;border-color:#CDE3FF;color:#2b7bdc}
+.sayBtn.slow:hover{background:#D6E8FF}
+.pronMask{display:none;position:fixed;inset:0;background:rgba(90,40,60,.35);z-index:110}
+.pronMask.show{display:block}
+.pronPanel{display:none;position:fixed;top:50%;left:50%;transform:translate(-50%,-47%);width:min(560px,calc(100vw - 28px));max-height:86vh;overflow:auto;background:#fff;border-radius:22px;padding:22px 24px;z-index:111;box-shadow:0 18px 50px rgba(120,50,80,.25);border:1px solid #FFE0EC}
+.pronPanel.show{display:block;transform:translate(-50%,-50%)}
+.pronPanel h3{font-size:17px;color:#5d2f44;margin-bottom:4px}
+.pronClose{position:absolute;top:12px;right:16px;font-size:20px;color:#c98bad;cursor:pointer}
+.pronVoice{font-size:11px;color:#9a8f96;margin-bottom:12px}
+.pronTarget{background:linear-gradient(120deg,#FFF3F8,#FFF9FC);border:1px solid #FFE0EC;border-radius:16px;padding:16px;text-align:center}
+.pronWord{font-size:32px;font-weight:800;color:#5d2f44;word-break:break-word}
+.pronIpa{font-family:"Times New Roman",serif;font-size:17px;color:#b4507b;margin-top:2px}
+.pronBtns{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin:14px 0 10px}
+.pronPlay{padding:9px 16px;border-radius:13px;background:#FFBFD4;color:#7d3a55;font-weight:800;font-size:13px;cursor:pointer;border:1px solid #FFBFD4}
+.pronPlay:hover{background:#FFA8C7}
+.pronPlay.slow{background:#EAF3FF;border-color:#CDE3FF;color:#2b7bdc}
+.pronPlay.loop{background:#FFF1E6;border-color:#FFD0A0;color:#d97726}
+.pronRate{display:flex;align-items:center;gap:9px;font-size:12px;color:#9a8f96;justify-content:center;margin:4px 0 14px}
+.pronRate input{width:150px}
+.pronStep{border-radius:13px;padding:11px 13px;margin-bottom:9px;font-size:12px;background:#FFF8FB;border-left:3px solid #FFBFD4;color:#584f54}
+.pronStep b{color:#c24f80}
+.pronTip{background:#EAF3FF;border-left:3px solid #4096FF;border-radius:10px;padding:8px 11px;margin:5px 0;font-size:12px;color:#4a5568}
+.pronJudge{display:flex;gap:9px;margin-top:14px}
+.pronJudge button{flex:1;padding:10px;border-radius:12px;font-weight:800;font-size:13px;cursor:pointer}
+.pronGood{background:#EEF9E4;border:1px solid #BEE6A0;color:#4a9e14}
+.pronAgain{background:#FFF1E6;border:1px solid #FFD0A0;color:#d97726}
+.pronNext{margin-top:9px;width:100%;padding:9px;border-radius:12px;background:#fff;border:1px solid #f4dfe7;color:#a35a76;font-weight:700;cursor:pointer}
+.pronStat{margin-top:12px;font-size:12px;color:#9a8f96;text-align:center}
+.pronRecent{margin-top:8px;font-size:11px;color:#9a8f96;line-height:1.9}
+.pronMsg{text-align:center;font-size:12px;color:#c24f80;min-height:18px;margin-top:6px}
+.pronStatus{font-weight:800;font-size:13px;margin-bottom:6px}
+.pronPaths{background:#FFF4E8;border:1px solid #FFE0C2;border-radius:10px;padding:9px 11px;font-size:11px;color:#a3673a;margin:6px 0;line-height:1.9}
+.pronVoiceItem{display:block;width:100%;text-align:left;padding:8px 11px;border:1px solid var(--line);border-radius:10px;margin:5px 0;background:#fff;cursor:pointer;font-size:12px;color:#5d2f44}
+.pronVoiceItem:hover{border-color:var(--pink);background:var(--pinkXL)}
+.pronVoiceItem.on{background:#FFF0F6;border-color:var(--pink);font-weight:800;color:#c24f80}
+.pronVoiceItem small{color:#9a8f96;margin-left:6px}
+.sayBtn.tblSay{background:#EAF3FF;border-color:#CDE3FF;color:#2b7bdc;margin:0 0 8px 0}
+.pronAlertWrap{display:none;position:fixed;inset:0;background:rgba(90,40,60,.4);z-index:130;place-items:center}
+.pronAlertWrap.show{display:grid}
+.pronAlert{position:relative;width:min(520px,calc(100vw - 28px));background:#fff;border-radius:20px;padding:24px;box-shadow:0 18px 50px rgba(120,50,80,.25);border:1px solid #FFE0EC}
+.pronAlert h3{font-size:17px;color:#d0447a;margin-bottom:10px}
+.pronAlert p{font-size:13px;color:#584f54;margin:8px 0;line-height:1.8}
+.pronAlert .path{background:#FFF7FA;border-left:3px solid var(--pink);border-radius:8px;padding:7px 10px;font-size:12px}
+.pronAlert .acts{display:flex;gap:9px;margin-top:16px}
+.pronAlert .acts button{flex:1;padding:10px;border-radius:12px;font-weight:800;font-size:13px;cursor:pointer}
+.pronAlert .re{background:var(--pink);color:#7d3a55;border:1px solid var(--pink)}
+.pronAlert .ok{background:#fff;border:1px solid var(--line);color:#a35a76}
+body.pron-no-voice .sayBtn{opacity:.45;cursor:not-allowed;filter:grayscale(.6)}
+body.pron-no-voice .sayBtn:hover{background:inherit;color:inherit}
+.pronFr{display:inline-block}
 </style>
 </head>
 <body>
@@ -230,6 +285,7 @@ input[type=text]:focus,textarea:focus,select:focus{border-color:var(--pink)}
     <button class="navitem" data-go="review"><span class="ic">🔁</span>全局复习队列</button>
     <div class="navgrp">系统</div>
     <button class="navitem" data-go="data"><span class="ic">💾</span>数据导入导出</button>
+    <button class="navitem" id="pronNav" onclick="window.openPronPanel&&window.openPronPanel()"><span class="ic">🔊</span>发音自检</button>
     <div class="sidefoot">目标词库量级：约 3000 词<br>数据仅保存在本机浏览器</div>
   </aside>
   <div class="mask" id="mask"></div>
@@ -239,6 +295,7 @@ input[type=text]:focus,textarea:focus,select:focus{border-color:var(--pink)}
       <h2 id="pageTitle">词汇总览驾驶舱</h2><span class="sub" id="pageSub"></span>
       <div class="spacer"></div>
       <button class="btn" onclick="go('data')">💾 备份</button>
+      <button class="btn" id="pronBtn" onclick="window.openPronPanel&&window.openPronPanel()"><span class="ic">🔊</span> 发音自检</button>
       <button class="btn pri" onclick="go('review')">🔁 复习 <span id="revNum"></span></button>
     </div>
     <div id="content"></div>
@@ -1474,6 +1531,260 @@ function reviewAct(act){
 
 /* ---------- 启动 ---------- */
 render();
+</script>
+<script>
+/* ===== 发音增强：独立增量脚本（不修改上方任何模块与数据） =====
+   唯一朗读入口 speakFrench / speakFrenchSeq / getFrenchVoices，
+   严格锁定 voice.lang 匹配 /^fr(-|$)/i，禁止静默回退。 ===== */
+(function(){
+"use strict";
+var SUPPORTED=typeof window.speechSynthesis!=="undefined"&&typeof window.SpeechSynthesisUtterance!=="undefined";
+var PVOICE="tfs8_pron_voice",READY=false,VOICES=[],PREF=null;
+var TEST_SENTENCE="Il faut que nous finissions avant qu'il ne pleuve. Les enfants ont acheté des oranges en 2027.";
+var NOVOICE_MSG="当前设备未检测到法语语音包，已停止朗读。请安装法语语音后点击'重新检测'。";
+var IOS_PATH="iOS：设置 → 辅助功能 → 朗读内容 → 声音 → 法语";
+var AND_PATH="安卓：设置 → 语言和输入 → 文字转语音 → 安装语音数据 → 法语";
+var WIN_PATH="Windows：设置 → 时间和语言 → 语音 → 添加语音 → 法语";
+var MAC_PATH="macOS：系统设置 → 辅助功能 → 朗读内容 → 系统声音 → 管理声音 → 法语";
+var ALL_PATHS=IOS_PATH+"<br>"+AND_PATH+"<br>"+WIN_PATH+"<br>"+MAC_PATH;
+function each(l,f){for(var i=0;i<l.length;i++)f(l[i],i)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function note(m){if(typeof window.toast==="function"){window.toast(m);return}msg(m)}
+function isFr(t){t=(t||"").trim();return /[A-Za-zÀ-ÖØ-öø-ÿ]/.test(t)&&!/[\u4e00-\u9fa5]/.test(t)}
+
+/* ===== 加固一：法语语音严格筛选（兼容 fr_FR 下划线写法） ===== */
+function normLang(v){return String((v&&v.lang)||"").replace("_","-").toLowerCase()}
+function getFrenchVoices(){
+  if(!SUPPORTED)return[];
+  try{return(window.speechSynthesis.getVoices()||[]).filter(function(v){return/^fr(?:[-_]|$)/i.test(String(v.lang||""))})}catch(e){return[]}
+}
+/* 加固三：整表连读期间锁定同一个 voice，避免同一页音色跳变 */
+var SEQ_VOICE=null;
+/* 加固一·3：按 fr-FR → fr-CA → fr-BE → fr-CH → 任意 fr 返回第一个可用 voice；一个都没有返回 null */
+function resolveFrenchVoice(){
+  var vs=getFrenchVoices();if(!vs.length)return null;
+  if(SEQ_VOICE){var lock=vs.filter(function(v){return v.name===SEQ_VOICE.name&&normLang(v)===normLang(SEQ_VOICE)})[0];if(lock)return lock}
+  if(PREF){var h=vs.filter(function(v){return v.name===PREF})[0];if(h)return h}
+  var order=["fr-fr","fr-ca","fr-be","fr-ch"];
+  for(var i=0;i<order.length;i++){var x=vs.filter(function(v){return normLang(v)===order[i]})[0];if(x)return x}
+  return vs[0];
+}
+/* ===== 统一唯一朗读入口：cancel() → resolveFrenchVoice() → 无 voice 走加固四 → 显式赋 voice → speak() =====
+   onend 仅供 speakFrenchSeq 内部回调使用，不构成第二个朗读入口。 ===== */
+function speakFrench(text,rate,onend){
+  /* 朗读前先打断上一条，防止叠加导致语调错乱（加固三·4） */
+  try{window.speechSynthesis.cancel()}catch(e){}
+  /* 每次朗读都显式校验 voice 对象；一个都没有则禁止 speak（加固一·4 / 加固四·1） */
+  var v=resolveFrenchVoice();
+  if(!v){showNoVoiceAlert();throw new Error(NOVOICE_MSG)}
+  var u=new window.SpeechSynthesisUtterance(String(text||"").trim());
+  u.voice=v;u.lang=v.lang;u.rate=rate||0.9;u.pitch=1.0;
+  if(typeof onend==="function")u.onend=onend;
+  window.speechSynthesis.speak(u);   /* 全文件唯一 speak 调用点 */
+  return u;
+}
+/* ===== 加固三：顺序朗读先锁定一个 voice，逐条复用，固定间隔 500–800ms =====
+   仅用于整表连读 / 单句重复；整句朗读一律走 speakFrench 一次性完成，不拆词。 */
+function speakFrenchSeq(list,gap){
+  var arr=(list||[]).filter(function(x){return x&&String(x).trim()});
+  if(!arr.length)return;
+  SEQ_VOICE=resolveFrenchVoice();
+  if(!SEQ_VOICE){showNoVoiceAlert();return}
+  var i=0;
+  function step(){
+    if(i>=arr.length){SEQ_VOICE=null;return}
+    var t=arr[i++];
+    try{speakFrench(t,0.9,function(){setTimeout(step,gap||500)})}catch(e){SEQ_VOICE=null;return}
+  }
+  step();  /* 由 click 事件同步触发，第一步留在用户手势栈内（加固二·3） */
+}
+window.speakFrench=speakFrench;window.speakFrenchSeq=speakFrenchSeq;
+window.getFrenchVoices=getFrenchVoices;window.resolveFrenchVoice=resolveFrenchVoice;
+function safeSpeak(t,r){try{speakFrench(t,r)}catch(e){}}
+function safeSeq(l,g){try{speakFrenchSeq(l,g)}catch(e){}}
+
+/* --- 为已渲染模块增补朗读按钮（只加 UI，不动数据） --- */
+function textNoSay(el){var c=el.cloneNode(true),bs=c.querySelectorAll(".sayBtn");each(bs,function(b){b.remove()});return(c.textContent||"").replace(/\s+/g," ").trim()}
+function firstText(el){
+  if(!el)return"";
+  for(var i=0;i<el.childNodes.length;i++){var n=el.childNodes[i];if(n.nodeType===3&&n.textContent.trim())return n.textContent.trim()}
+  return textNoSay(el);
+}
+function addSay(el,rate,label){
+  if(!el||el.querySelector(":scope > .sayBtn"))return;
+  var t=firstText(el);if(!isFr(t))return;
+  var b=document.createElement("button");b.type="button";
+  b.className="sayBtn"+(rate<0.9?" slow":"");
+  b.textContent=label||(rate<0.9?"🐢":"🔊");
+  b.dataset.title=rate<0.9?"慢速朗读（法语）":"朗读（法语）";
+  b.title=READY?b.dataset.title:"无法语语音包";
+  b.onclick=function(e){e.stopPropagation();e.preventDefault();safeSpeak(t,rate)};
+  el.appendChild(b);
+}
+function wrapFragments(el,rate){
+  if(el.dataset.pronDone)return;
+  var parts=textNoSay(el).split(/[、,，]/).map(function(s){return s.trim()}).filter(isFr);
+  if(!parts.length)return;
+  if(parts.length===1){addSay(el,rate);return}
+  el.dataset.pronDone="1";
+  el.innerHTML=parts.map(function(p){return'<span class="pronFr">'+esc(p)+'</span>'}).join("");
+  each(el.querySelectorAll(".pronFr"),function(s){addSay(s,rate)});
+}
+function decorateTable(tbl){
+  if(tbl.dataset.pronDone)return;tbl.dataset.pronDone="1";
+  var ths=tbl.querySelectorAll("thead th");
+  if(ths.length<2||!/人称/.test(ths[0].textContent))return;
+  var forms=[];
+  each(tbl.querySelectorAll("tbody tr"),function(tr){
+    var td=tr.querySelectorAll("td")[1];if(!td)return;
+    var f=firstText(td).trim();if(!f||f==="—")return;
+    forms.push(f);addSay(td,0.85);
+  });
+  if(!forms.length)return;
+  var b=document.createElement("button");b.type="button";b.className="sayBtn tblSay";
+  b.textContent="▶ 整表连读";b.dataset.title="按 je → tu → il → nous → vous → ils 顺序朗读变位形式";
+  b.title=READY?b.dataset.title:"无法语语音包";
+  b.onclick=function(e){e.stopPropagation();e.preventDefault();safeSeq(forms,500)};
+  tbl.parentNode.insertBefore(b,tbl);
+}
+function decorateFeedback(root){
+  each(root.querySelectorAll(".feedback"),function(el){
+    var txt=textNoSay(el);
+    if(el.dataset.pronText===txt)return;
+    el.dataset.pronText=txt;
+    each(el.querySelectorAll(".sayBtn"),function(b){b.remove()});
+    var m=txt.match(/正确答案[：:]\s*([A-Za-zÀ-ÖØ-öø-ÿ][^（(\n]*)/);
+    if(!m)return;
+    var t=m[1].trim();
+    var b=document.createElement("button");b.type="button";b.className="sayBtn";b.textContent="🔊 答案";
+    b.dataset.title="朗读该变位形式（法语）";b.title=READY?b.dataset.title:"无法语语音包";
+    b.onclick=function(e){e.preventDefault();safeSpeak(t,0.85)};
+    el.appendChild(b);
+  });
+}
+function decorate(){
+  var root=document.getElementById("content");if(!root)return;
+  each(root.querySelectorAll(".word"),function(el){addSay(el,0.85)});
+  /* 加固三·1：真题例句整句一次性交给 resolveFrenchVoice() 返回的 voice，禁止拆词后逐词 speak 拼接 */
+  each(root.querySelectorAll(".exfr"),function(el){addSay(el,0.9)});
+  each(root.querySelectorAll(".coll"),function(el){addSay(el,0.9)});
+  each(root.querySelectorAll(".layer .diffBox p"),function(el){wrapFragments(el,0.85)});
+  each(root.querySelectorAll(".accHead > span:first-child"),function(el){if(el.parentNode.querySelector(".accBody .tbl"))addSay(el,0.85)});
+  each(root.querySelectorAll(".accBody .tbl"),decorateTable);
+  each(root.querySelectorAll(".queueCard .tbl"),function(tbl){each(tbl.querySelectorAll("tbody td"),function(td){addSay(td,0.85)})});
+  each(root.querySelectorAll(".quiz > div:first-child"),function(el){if(/^\d+\./.test(textNoSay(el)))addSay(el,0.9)});
+  each(root.querySelectorAll(".diffBox > b"),function(el){addSay(el,0.85)});
+  each(root.querySelectorAll(".quiz > div[style*='font-size:13px']"),function(el){addSay(el,0.9)});
+  decorateFeedback(root);
+  syncButtons();
+}
+
+/* --- 发音自检面板与安装提示 --- */
+var panel=null,mask=null,alertWrap=null;
+function syncButtons(){
+  document.body.classList.toggle("pron-no-voice",!READY);
+  each(document.querySelectorAll(".sayBtn"),function(b){b.title=READY?(b.dataset.title||"朗读（法语）"):"无法语语音包"});
+  var st=document.getElementById("pStatus");
+  if(st){st.className="pronStatus";st.textContent=READY?"✅ 已检测到 "+getFrenchVoices().length+" 个法语语音（下方列出 name 与 lang）":"❌ 未检测到法语语音（未安装语音包，无法语朗读）"}
+  var pa=document.getElementById("pPaths");if(pa)pa.style.display=READY?"none":"block";
+  renderVoiceList();
+}
+function renderVoiceList(){
+  var box=document.getElementById("pVoices");if(!box)return;
+  var vs=getFrenchVoices(),pv=resolveFrenchVoice();
+  box.innerHTML=vs.length?vs.map(function(v,i){return'<button class="pronVoiceItem'+((pv&&v.name===pv.name)?" on":"")+'" data-i="'+i+'">'+esc(v.name)+' <small>'+esc(v.lang)+'</small></button>'}).join(""):'<div class="muted">未检测到法语语音。</div>';
+  each(box.querySelectorAll(".pronVoiceItem"),function(b){
+    b.onclick=function(){PREF=vs[+b.dataset.i].name;try{localStorage.setItem(PVOICE,PREF)}catch(e){};renderVoiceList();note("已切换默认法语语音")};
+  });
+}
+function ensurePanel(){
+  if(panel)return;
+  mask=document.createElement("div");mask.className="pronMask";document.body.appendChild(mask);
+  panel=document.createElement("div");panel.className="pronPanel";panel.setAttribute("role","dialog");
+  panel.innerHTML='<div class="pronClose" id="pClose">✕</div><h3>🔊 发音自检</h3>'+
+   '<div class="pronVoice" id="pVoice">所有朗读严格锁定法语语音，不会使用其他语言发音。</div>'+
+   '<div class="pronStatus" id="pStatus"></div>'+
+   '<div class="pronPaths" id="pPaths">'+NOVOICE_MSG+'<br>'+ALL_PATHS+'</div>'+
+   '<div class="pronTarget"><div class="muted">固定测试句 · 虚拟式 / 鼻化元音 / 连诵 / 数字</div>'+
+   '<div style="font-size:14px;font-weight:600;color:#4a4045;margin:8px 0">« '+esc(TEST_SENTENCE)+' »</div>'+
+   '<button class="pronPlay" id="pPlayTest">🔊 朗读测试句</button></div>'+
+   '<div style="margin-top:16px;font-weight:800;color:#5d2f44;font-size:13px">法语语音列表（点选切换默认语音）</div><div id="pVoices"></div>'+
+   '<div style="margin-top:14px;font-weight:800;color:#5d2f44;font-size:13px">自检步骤</div>'+
+   '<div class="pronStep"><b>① 听</b>：点击朗读，确认是法语语音（鼻化元音、连诵）。</div>'+
+   '<div class="pronStep"><b>② 读</b>：自己跟读测试句与卡片例句。</div>'+
+   '<div class="pronStep"><b>③ 查</b>：在词汇卡片、变位表中逐项点读自查。</div>'+
+   '<div class="pronTip" id="pFirstTip" style="margin-top:14px">⚡ 首次使用请先点下方「预热语音引擎」完成 iOS / 移动端解锁，避免第一次朗读静音。</div>'+
+   '<div class="pronBtns"><button class="pronPlay loop" id="pWarmup">⚡ 预热语音引擎</button><button class="pronPlay loop" id="pRecheck">🔄 重新检测法语语音</button></div><div class="pronMsg" id="pMsg"></div>';
+  document.body.appendChild(panel);
+  function close(){mask.classList.remove("show");panel.classList.remove("show")}
+  document.getElementById("pClose").onclick=close;mask.onclick=close;
+  document.getElementById("pPlayTest").onclick=function(){safeSpeak(TEST_SENTENCE,0.9)};
+  document.getElementById("pWarmup").onclick=warmup;
+  document.getElementById("pRecheck").onclick=recheck;
+  syncButtons();
+}
+window.openPronPanel=function(){ensurePanel();mask.classList.add("show");panel.classList.add("show");rescan(false)};
+function ensureAlert(){
+  if(alertWrap)return;
+  alertWrap=document.createElement("div");alertWrap.className="pronAlertWrap";
+  alertWrap.innerHTML='<div class="pronAlert"><h3>❌ 未检测到法语语音</h3><p>'+NOVOICE_MSG+'</p>'+
+   '<p class="path">'+esc(IOS_PATH)+'</p><p class="path">'+esc(AND_PATH)+'</p>'+
+   '<p class="path">'+esc(WIN_PATH)+'</p><p class="path">'+esc(MAC_PATH)+'</p>'+
+   '<div class="acts"><button class="re" id="alRecheck">重新检测法语语音</button><button class="ok" id="alClose">知道了</button></div></div>';
+  document.body.appendChild(alertWrap);
+  document.getElementById("alClose").onclick=function(){alertWrap.classList.remove("show")};
+  document.getElementById("alRecheck").onclick=recheck;
+  alertWrap.onclick=function(e){if(e.target===alertWrap)alertWrap.classList.remove("show")};
+}
+function showNoVoiceAlert(){READY=false;syncButtons();ensureAlert();alertWrap.classList.add("show")}
+function msg(t){var m=document.getElementById("pMsg");if(m)m.textContent=t}
+function rescan(alertIfEmpty){
+  VOICES=getFrenchVoices();READY=VOICES.length>0;syncButtons();
+  if(READY){if(alertWrap)alertWrap.classList.remove("show");msg("检测到 "+VOICES.length+" 个法语语音，可以开始点读。");return true}
+  if(alertIfEmpty)showNoVoiceAlert();
+  return false;
+}
+/* ===== 加固四·3：重新检测按钮专用，成功即关提示并 toast ===== */
+function recheck(){
+  VOICES=getFrenchVoices();READY=VOICES.length>0;syncButtons();
+  if(READY){
+    if(alertWrap)alertWrap.classList.remove("show");
+    msg("已检测到 "+VOICES.length+" 个法语语音，可以正常朗读了");
+    note("已检测到 "+VOICES.length+" 个法语语音，可以正常朗读了");
+    return true;
+  }
+  showNoVoiceAlert();
+  return false;
+}
+/* ===== 加固二·4：用户手势内预热，iOS 首次点击即可出声 ===== */
+function warmup(){
+  try{window.speechSynthesis.getVoices()}catch(e){}
+  VOICES=getFrenchVoices();READY=VOICES.length>0;syncButtons();
+  if(!READY){showNoVoiceAlert();return}
+  try{
+    speakFrench("Test.",0.85,function(){
+      var t=document.getElementById("pFirstTip");
+      if(t)t.textContent="✅ 语音引擎已预热，可以开始点读。";
+      note("语音引擎已预热，可以开始点读");
+    });
+  }catch(e){}
+}
+function init(){
+  try{PREF=localStorage.getItem(PVOICE)||null}catch(e){}
+  decorate();
+  try{var ob=new MutationObserver(function(){decorate()});ob.observe(document.getElementById("content"),{childList:true,subtree:true,characterData:true})}catch(e){}
+  if(!SUPPORTED){READY=false;syncButtons();return}
+  /* 加固二·1：监听 voices 异步加载，每次触发都刷新缓存的法语 voice 列表 */
+  try{window.speechSynthesis.onvoiceschanged=function(){VOICES=getFrenchVoices();rescan(false)}}catch(e){}
+  /* 加固二·1：页面初始化主动预热一次 getVoices() */
+  try{window.speechSynthesis.getVoices()}catch(e){}
+  /* 加固二·2：首次为空不立即判死，1.5 秒后二次检查，仍为空才走加固四提示 */
+  if(rescan(false))return;
+  setTimeout(function(){rescan(true)},1500);
+  /* 加固二·3：此处只做检测，绝不在 load / setTimeout 内触发 speak；首次朗读必须由按钮 click 驱动 */
+}
+init();
+})();
 </script>
 </body>
 </html>
